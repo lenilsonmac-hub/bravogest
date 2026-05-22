@@ -218,41 +218,31 @@ select.field-input{cursor:pointer;}
 .btn-primary{background:var(--text);border:none;color:var(--bg);border-radius:4px;padding:7px 13px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;}
 .input-modal{width:100%;background:var(--bg4);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:8px 10px;font-size:13px;font-family:'IBM Plex Mono',monospace;outline:none;margin-bottom:10px;}
 .input-modal:focus{border-color:var(--border2);}
+.btn-action{background:var(--bg4);border:1px solid var(--border2);color:var(--text);border-radius:6px;padding:12px 8px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.5px;text-align:center;transition:all .2s;width:100%;}
+.btn-action:active{border-color:var(--green);color:var(--green);}
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-row">
-    <div style="display:flex;flex-direction:column;gap:2px">
-      <!-- LOGO BRAVOGEST EMBUTIDO -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" width="220" height="44" id="headerLogo">
-        <!-- Ícone fundo -->
-        <rect x="2" y="2" width="40" height="40" rx="7" fill="#0a0a0a" id="logoBg"/>
-        <!-- Barras do gráfico -->
-        <rect x="10" y="26" width="6" height="10" rx="1.5" fill="#3ddc84"/>
-        <rect x="20" y="19" width="6" height="17" rx="1.5" fill="#3ddc84" opacity="0.7"/>
-        <rect x="30" y="12" width="6" height="24" rx="1.5" fill="#3ddc84" opacity="0.45"/>
-        <!-- Linha de tendência -->
-        <polyline points="13,28 23,21 33,14" fill="none" stroke="#e8e4de" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-        <circle cx="33" cy="14" r="2" fill="#e8e4de" opacity="0.85"/>
-        <!-- Separador -->
-        <line x1="48" y1="8" x2="48" y2="36" stroke="#2a2a2a" stroke-width="1"/>
-        <!-- BRAVO -->
-        <text x="56" y="24" font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="700" fill="#e8e4de" letter-spacing="-0.5" id="logoTextBravo">BRAVO</text>
-        <!-- GEST -->
-        <text x="56" y="39" font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="700" fill="#3ddc84" letter-spacing="-0.5">GEST</text>
-      </svg>
-      <div class="month-label" id="monthLabel" style="margin-left:2px"></div>
-    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 44" width="130" height="36" id="headerLogo">
+      <rect x="2" y="2" width="40" height="40" rx="7" fill="#0a0a0a" id="logoBg"/>
+      <rect x="10" y="26" width="6" height="10" rx="1.5" fill="#3ddc84"/>
+      <rect x="20" y="19" width="6" height="17" rx="1.5" fill="#3ddc84" opacity="0.7"/>
+      <rect x="30" y="12" width="6" height="24" rx="1.5" fill="#3ddc84" opacity="0.45"/>
+      <polyline points="13,28 23,21 33,14" fill="none" stroke="#e8e4de" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <circle cx="33" cy="14" r="2" fill="#e8e4de" opacity="0.85"/>
+      <line x1="48" y1="8" x2="48" y2="36" stroke="#2a2a2a" stroke-width="1"/>
+      <text x="56" y="24" font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="700" fill="#e8e4de" letter-spacing="-0.5" id="logoTextBravo">BRAVO</text>
+      <text x="56" y="39" font-family="'IBM Plex Mono',monospace" font-size="16" font-weight="700" fill="#3ddc84" letter-spacing="-0.5">GEST</text>
+    </svg>
     <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀︎</button>
-      <button class="icon-btn" onclick="openMetaModal()">◎ Meta</button>
-      <button class="icon-btn" onclick="exportReport()">↓ PDF</button>
-      <button class="icon-btn" onclick="shareWhatsApp()">⇗ Zap</button>
-      <button class="icon-btn" onclick="openNewMonthModal()">+ Mês</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Tema">☀︎</button>
+      <button class="icon-btn" onclick="openActionsModal()" title="Mais opções">⋯</button>
     </div>
   </div>
+  <div class="month-label" id="monthLabel" style="margin-top:4px"></div>
 </div>
 
 <div class="summary">
@@ -365,7 +355,20 @@ select.field-input{cursor:pointer;}
 </div>
 
 <!-- MODALS -->
-<div class="modal-overlay" id="newMonthModal">
+<div class="modal-overlay" id="actionsModal">
+  <div class="modal">
+    <div class="modal-title">Ações</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <button class="btn-action" onclick="closeModal('actionsModal');openMetaModal()">◎ Meta de economia</button>
+      <button class="btn-action" onclick="closeModal('actionsModal');openNewMonthModal()">+ Novo mês</button>
+      <button class="btn-action" onclick="closeModal('actionsModal');exportReport()">↓ Exportar PDF</button>
+      <button class="btn-action" onclick="closeModal('actionsModal');shareWhatsApp()">⇗ Compartilhar Zap</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('actionsModal')">Fechar</button>
+    </div>
+  </div>
+</div>
   <div class="modal">
     <div class="modal-title">Iniciar novo mês</div>
     <div class="modal-body">Valores de despesas e entradas serão zerados. Categorias, cartão e dívidas são mantidos — parcelas pagas avançam automaticamente.</div>
@@ -826,6 +829,7 @@ function applyTheme(){
 function toggleTheme(){theme=theme==='dark'?'light':'dark';applyTheme();save();}
 
 // ── MODALS ──
+function openActionsModal(){document.getElementById('actionsModal').classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 function openNewMonthModal(){document.getElementById('newMonthModal').classList.add('open');}
 function openNameModal(){document.getElementById('nameInput').value=userName;document.getElementById('nameModal').classList.add('open');}

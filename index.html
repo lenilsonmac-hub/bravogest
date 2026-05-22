@@ -18,7 +18,7 @@
     c.width=192;c.height=192;
     const ctx=c.getContext('2d');
     // Fundo arredondado
-    const r=32;
+    const r=28;
     ctx.beginPath();
     ctx.moveTo(r,0);ctx.lineTo(192-r,0);ctx.quadraticCurveTo(192,0,192,r);
     ctx.lineTo(192,192-r);ctx.quadraticCurveTo(192,192,192-r,192);
@@ -26,16 +26,17 @@
     ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);
     ctx.closePath();
     ctx.fillStyle='#111111';ctx.fill();
-    // Barras do gráfico
+
+    // Barras do gráfico — centralizadas na metade superior
     const bars=[
-      {x:30,y:115,w:28,h:50,a:1},
-      {x:72,y:85,w:28,h:80,a:0.7},
-      {x:114,y:55,w:28,h:110,a:0.45},
+      {x:22, y:105, w:34, h:52, a:1},
+      {x:70, y:78,  w:34, h:79, a:0.7},
+      {x:118,y:52,  w:34, h:105,a:0.45},
     ];
     bars.forEach(b=>{
       ctx.globalAlpha=b.a;
       ctx.fillStyle='#3ddc84';
-      const br=4;
+      const br=5;
       ctx.beginPath();
       ctx.moveTo(b.x+br,b.y);ctx.lineTo(b.x+b.w-br,b.y);
       ctx.quadraticCurveTo(b.x+b.w,b.y,b.x+b.w,b.y+br);
@@ -43,24 +44,23 @@
       ctx.lineTo(b.x,b.y+br);ctx.quadraticCurveTo(b.x,b.y,b.x+br,b.y);
       ctx.closePath();ctx.fill();
     });
+
     // Linha de tendência
-    ctx.globalAlpha=0.7;
-    ctx.strokeStyle='#e8e4de';ctx.lineWidth=5;
+    ctx.globalAlpha=0.8;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=5;
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.beginPath();ctx.moveTo(44,118);ctx.lineTo(86,88);ctx.lineTo(128,58);ctx.stroke();
-    // Ponto final
+    ctx.beginPath();ctx.moveTo(39,107);ctx.lineTo(87,80);ctx.lineTo(135,54);ctx.stroke();
     ctx.globalAlpha=1;
-    ctx.fillStyle='#e8e4de';
-    ctx.beginPath();ctx.arc(128,58,7,0,Math.PI*2);ctx.fill();
-    // Linha separadora
-    ctx.globalAlpha=0.25;
-    ctx.strokeStyle='#e8e4de';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(155,20);ctx.lineTo(155,172);ctx.stroke();
-    // Texto BG
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.arc(135,54,7,0,Math.PI*2);ctx.fill();
+
+    // Texto BG centralizado na parte inferior
     ctx.globalAlpha=1;
-    ctx.font='bold 38px "IBM Plex Mono",monospace';
-    ctx.fillStyle='#e8e4de';ctx.fillText('BG',162,110);
-    ctx.globalAlpha=1;
+    ctx.font='bold 52px monospace';
+    ctx.fillStyle='#3ddc84';
+    ctx.textAlign='center';
+    ctx.fillText('BG',96,178);
+
     return c.toDataURL('image/png');
   }
   window.addEventListener('DOMContentLoaded',function(){

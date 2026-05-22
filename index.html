@@ -27,39 +27,47 @@
     ctx.closePath();
     ctx.fillStyle='#111111';ctx.fill();
 
-    // Barras do gráfico — centralizadas na metade superior
-    const bars=[
-      {x:22, y:105, w:34, h:52, a:1},
-      {x:70, y:78,  w:34, h:79, a:0.7},
-      {x:118,y:52,  w:34, h:105,a:0.45},
-    ];
-    bars.forEach(b=>{
-      ctx.globalAlpha=b.a;
+    // Barras pequenas no topo — centralizadas
+    const barW=22,gap=10,totalW=3*barW+2*gap,startX=(192-totalW)/2;
+    const barsH=[30,50,72];
+    const baseY=108;
+    barsH.forEach((h,i)=>{
+      ctx.globalAlpha=i===2?1:i===1?0.7:0.45;
       ctx.fillStyle='#3ddc84';
-      const br=5;
+      const x=startX+i*(barW+gap),y=baseY-h;
+      const br=4;
       ctx.beginPath();
-      ctx.moveTo(b.x+br,b.y);ctx.lineTo(b.x+b.w-br,b.y);
-      ctx.quadraticCurveTo(b.x+b.w,b.y,b.x+b.w,b.y+br);
-      ctx.lineTo(b.x+b.w,b.y+b.h);ctx.lineTo(b.x,b.y+b.h);
-      ctx.lineTo(b.x,b.y+br);ctx.quadraticCurveTo(b.x,b.y,b.x+br,b.y);
+      ctx.moveTo(x+br,y);ctx.lineTo(x+barW-br,y);
+      ctx.quadraticCurveTo(x+barW,y,x+barW,y+br);
+      ctx.lineTo(x+barW,y+h);ctx.lineTo(x,y+h);
+      ctx.lineTo(x,y+br);ctx.quadraticCurveTo(x,y,x+br,y);
       ctx.closePath();ctx.fill();
     });
 
-    // Linha de tendência
-    ctx.globalAlpha=0.8;
-    ctx.strokeStyle='#ffffff';ctx.lineWidth=5;
+    // Linha de tendência sobre as barras
+    ctx.globalAlpha=0.9;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=3.5;
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.beginPath();ctx.moveTo(39,107);ctx.lineTo(87,80);ctx.lineTo(135,54);ctx.stroke();
+    const p1x=startX+barW/2, p1y=baseY-barsH[0];
+    const p2x=startX+barW+gap+barW/2, p2y=baseY-barsH[1];
+    const p3x=startX+2*(barW+gap)+barW/2, p3y=baseY-barsH[2];
+    ctx.beginPath();ctx.moveTo(p1x,p1y);ctx.lineTo(p2x,p2y);ctx.lineTo(p3x,p3y);ctx.stroke();
     ctx.globalAlpha=1;
     ctx.fillStyle='#ffffff';
-    ctx.beginPath();ctx.arc(135,54,7,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(p3x,p3y,5,0,Math.PI*2);ctx.fill();
 
-    // Texto BG centralizado na parte inferior
+    // Linha divisória
+    ctx.globalAlpha=0.2;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(20,116);ctx.lineTo(172,116);ctx.stroke();
+
+    // BG grande embaixo
     ctx.globalAlpha=1;
-    ctx.font='bold 52px monospace';
+    ctx.font='bold 68px monospace';
     ctx.fillStyle='#3ddc84';
     ctx.textAlign='center';
-    ctx.fillText('BG',96,178);
+    ctx.textBaseline='middle';
+    ctx.fillText('BG',96,154);
 
     return c.toDataURL('image/png');
   }
